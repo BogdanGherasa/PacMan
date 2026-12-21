@@ -19,6 +19,8 @@ namespace PacMan {
     }
 
     void PacMan::reset() {
+        const bool hadPowerUp = powerUpActive;
+
         maze = Maze();
         position = startingPosition;
         m_direction = Direction::Right;
@@ -26,10 +28,14 @@ namespace PacMan {
         state = GameState::Ready;
         lives = 3;
         powerUpActive = false;
+        powerUpRemaining = 0.0;
         ghostCombo = 0;
 
         ghosts.reset();
 
+        if (hadPowerUp) {
+            notifyPowerUpDeactivated();
+        }
         notifyLivesChanged();
         notifyPositionChanged();
         notifyScoreChanged();
@@ -37,10 +43,13 @@ namespace PacMan {
     }
 
     void PacMan::update(float dt) {
-        if (getPowerUpRemainingTime() <= 0.0f && powerUpActive) {
-            powerUpActive = false;
-            powerUpTimer.reset();
-            notifyPowerUpDeactivated();
+        if (powerUpActive) {
+            powerUpRemaining -= dt;
+            if (powerUpRemaining <= 0.0) {
+                powerUpActive = false;
+                powerUpRemaining = 0.0;
+                notifyPowerUpDeactivated();
+            }
         }
         if (state == GameState::Running) {
             ghosts.update(*this, position, powerUpActive, dt);
@@ -97,15 +106,12 @@ namespace PacMan {
     }
 
     double PacMan::getPowerUpRemainingTime() const {
-        if (!powerUpActive)
-            return 0.0;
-        double remaining = POWER_UP_DURATION - powerUpTimer.getElapsedTime().asSeconds();
-        return remaining > 0.0 ? remaining : 0.0;
+        return powerUpActive ? powerUpRemaining : 0.0;
     }
     
     void PacMan::activatePowerUp() {
         powerUpActive = true;
-        powerUpTimer.restart();
+        powerUpRemaining = POWER_UP_DURATION;
         notifyPowerUpActivated();
     }
 
@@ -202,58 +208,38 @@ namespace PacMan {
     }
 
     
-    void PacMan::notifyPowerUpActivated() {
+    void PacMan::notifyObservers(const std::function<void(IGameObserver&)>& event) const {
+        // Copie a listei: un observator se poate dezabona chiar in timpul notificarii.
         const auto currentObservers = observers;
         for (IGameObserver* observer : currentObservers) {
             if (observer != nullptr) {
-                observer->onPowerUpActivated(POWER_UP_DURATION);
+                event(*observer);
             }
         }
+    }
+
+    void PacMan::notifyPowerUpActivated() {
+        notifyObservers([](IGameObserver& o) { o.onPowerUpActivated(POWER_UP_DURATION); });
     }
 
     void PacMan::notifyPowerUpDeactivated() {
-        const auto currentObservers = observers;
-        for (IGameObserver* observer : currentObservers) {
-            if (observer != nullptr) {
-                observer->onPowerUpDeactivated();
-            }
-        }
+        notifyObservers([](IGameObserver& o) { o.onPowerUpDeactivated(); });
     }
 
     void PacMan::notifyLivesChanged() {
-        const auto currentObservers = observers;
-        for (IGameObserver* observer : currentObservers) {
-            if (observer != nullptr) {
-                observer->onLivesChanged(lives);
-            }
-        }
+        notifyObservers([this](IGameObserver& o) { o.onLivesChanged(lives); });
     }
 
     void PacMan::notifyPositionChanged() {
-        const auto currentObservers = observers;
-        for (IGameObserver* observer : currentObservers) {
-            if (observer != nullptr) {
-                observer->onPositionChanged(position);
-            }
-        }
+        notifyObservers([this](IGameObserver& o) { o.onPositionChanged(position); });
     }
 
     void PacMan::notifyScoreChanged() {
-        const auto currentObservers = observers;
-        for (IGameObserver* observer : currentObservers) {
-            if (observer != nullptr) {
-                observer->onScoreChanged(score);
-            }
-        }
+        notifyObservers([this](IGameObserver& o) { o.onScoreChanged(score); });
     }
 
     void PacMan::notifyGameStateChanged() {
-        const auto currentObservers = observers;
-        for (IGameObserver* observer : currentObservers) {
-            if (observer != nullptr) {
-                observer->onGameStateChanged(state);
-            }
-        }
+        notifyObservers([this](IGameObserver& o) { o.onGameStateChanged(state); });
     }
 
     std::unique_ptr<IGame> IGame::createGame() {

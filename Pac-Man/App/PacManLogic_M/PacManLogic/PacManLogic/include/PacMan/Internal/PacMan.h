@@ -1,6 +1,6 @@
 #pragma once
 
-#include <SFML/System.hpp>
+#include <functional>
 #include <vector>
 
 #include "PacMan/API/GameAPI.h"
@@ -25,11 +25,14 @@ namespace PacMan {
         int score;
         int lives;
         bool powerUpActive;
-        static constexpr double POWER_UP_DURATION = 8.0f;
+        static constexpr double POWER_UP_DURATION = 8.0;
+        double powerUpRemaining = 0.0;   // secunde ramase, scazute in update(dt)
 
-        sf::Clock powerUpTimer;
         GameState state;
         std::vector<IGameObserver*> observers;
+
+        // Trimite un eveniment tuturor observatorilor (o singura bucla pentru toate notificarile).
+        void notifyObservers(const std::function<void(IGameObserver&)>& event) const;
 
         void notifyPowerUpActivated();
         void notifyPowerUpDeactivated();
