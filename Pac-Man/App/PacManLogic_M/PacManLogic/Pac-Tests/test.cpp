@@ -239,3 +239,19 @@ TEST(PacManRules, NewGameUsesStartingRules)
     EXPECT_TRUE(PACMAN_START_POSITION == game->getPacManPosition());
     EXPECT_EQ(0, game->getScore());
 }
+
+TEST(PositionHelpers, NextPositionMovesOneCellByDefault)
+{
+    const Position start{ 5, 5 };
+
+    EXPECT_TRUE((Position{ 5, 4 }) == nextPosition(start, Direction::Up));
+    EXPECT_TRUE((Position{ 5, 6 }) == nextPosition(start, Direction::Down));
+    EXPECT_TRUE((Position{ 4, 5 }) == nextPosition(start, Direction::Left));
+    EXPECT_TRUE((Position{ 6, 5 }) == nextPosition(start, Direction::Right));
+    EXPECT_TRUE(start == nextPosition(start, Direction::None));
+}
+
+TEST(PositionHelpers, NextPositionCanMoveSeveralCells)
+{
+    EXPECT_TRUE((Position{ 9, 5 }) == nextPosition({ 5, 5 }, Direction::Right, 4));
+}

@@ -140,12 +140,12 @@
     <ClInclude Include="include\PacMan\Internal\GhostFactory.h" />
     <ClInclude Include="include\PacMan\Internal\IGhost.h" />
     <ClInclude Include="include\PacMan\Internal\Maze.h" />
-    <ClInclude Include="include\PacMan\Internal\PacMan.h" />
+    <ClInclude Include="include\PacMan\Internal\Game.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\GhostController.cpp" />
     <ClCompile Include="src\Maze.cpp" />
-    <ClCompile Include="src\PacMan.cpp" />
+    <ClCompile Include="src\Game.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

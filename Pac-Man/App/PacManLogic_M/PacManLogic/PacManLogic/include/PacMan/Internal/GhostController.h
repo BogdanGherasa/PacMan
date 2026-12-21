@@ -34,7 +34,6 @@ private:
         bool allowReversal) const;
 
     float euclideanDistance(PacMan::Position a, PacMan::Position b) const;
-    PacMan::Position getAdjacentTile(PacMan::Position pos, PacMan::Direction dir) const;
 
     std::vector<std::unique_ptr<IGhost>> ghosts;
     std::vector<PacMan::Position> cachedPositions;

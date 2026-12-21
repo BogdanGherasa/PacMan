@@ -38,25 +38,15 @@ public:
     float frightenedTimer = 0.0f;
 
 protected:
+    // Celula aflata la "tiles" pasi in fata lui Pac-Man.
+    // Ca in jocul original de arcade: cand Pac-Man se uita in sus, tinta se muta
+    // si la stanga cu acelasi numar de celule (bug celebru, pastrat intentionat).
     static PacMan::Position getOffsetTile(PacMan::Position pos, PacMan::Direction dir, int tiles) {
-        switch (dir) {
-        case PacMan::Direction::Up:
-            pos.y -= tiles;
-            pos.x -= tiles;
-            break;
-        case PacMan::Direction::Down:
-            pos.y += tiles;
-            break;
-        case PacMan::Direction::Left:
-            pos.x -= tiles;
-            break;
-        case PacMan::Direction::Right:
-            pos.x += tiles;
-            break;
-        default:
-            break;
+        PacMan::Position target = PacMan::nextPosition(pos, dir, tiles);
+        if (dir == PacMan::Direction::Up) {
+            target.x -= tiles;
         }
-        return pos;
+        return target;
     }
 };
 

@@ -169,7 +169,7 @@ void GhostController::update(
             isFrightened);
 
         ghosts[i]->currentDirection = nextDir;
-        const PacMan::Position nextPos = getAdjacentTile(ghosts[i]->position, nextDir);
+        const PacMan::Position nextPos = PacMan::nextPosition(ghosts[i]->position, nextDir);
 
         if (isValidMove(game, nextPos))
         {
@@ -209,7 +209,7 @@ PacMan::Direction GhostController::chooseDirectionAtIntersection(
     float bestDistance = std::numeric_limits<float>::max();
     for (auto dir : validDirs)
     {
-        const float distance = euclideanDistance(getAdjacentTile(currentTile, dir), targetTile);
+        const float distance = euclideanDistance(PacMan::nextPosition(currentTile, dir), targetTile);
         dirDistances.emplace_back(dir, distance);
         if (distance < bestDistance)
             bestDistance = distance;
@@ -271,7 +271,7 @@ std::vector<PacMan::Direction> GhostController::getValidDirections(
             }
         }
 
-        const PacMan::Position nextTile = getAdjacentTile(currentTile, dir);
+        const PacMan::Position nextTile = PacMan::nextPosition(currentTile, dir);
         if (isValidMove(game, nextTile))
             valid.push_back(dir);
     }
@@ -284,18 +284,6 @@ float GhostController::euclideanDistance(PacMan::Position a, PacMan::Position b)
     const float dx = static_cast<float>(a.x - b.x);
     const float dy = static_cast<float>(a.y - b.y);
     return std::sqrt(dx * dx + dy * dy);
-}
-
-PacMan::Position GhostController::getAdjacentTile(PacMan::Position pos, PacMan::Direction dir) const
-{
-    switch (dir)
-    {
-    case PacMan::Direction::Up:    return { pos.x, pos.y - 1 };
-    case PacMan::Direction::Down:  return { pos.x, pos.y + 1 };
-    case PacMan::Direction::Left:  return { pos.x - 1, pos.y };
-    case PacMan::Direction::Right: return { pos.x + 1, pos.y };
-    default:                       return pos;
-    }
 }
 
 bool GhostController::checkCollision(PacMan::Position p) const
