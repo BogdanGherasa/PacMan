@@ -71,12 +71,10 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\Projects\AN 3\IS\Proiect IS\PacRepo\Pac-Man\App\PacManLogic_M\SFML\include;D:\Projects\AN 3\IS\Proiect IS\PacRepo\Pac-Man\App\PacManLogic_M\PacManLogic\PacManLogic\include;C:\Users\Vasile\Desktop\Folder2\Anul 3\IS\Pac-Man\App\PacManLogic_M\SFML\include;C:\Users\Vasile\Desktop\Folder2\Anul 3\IS\Pac-Man\App\PacManLogic_M\PacManLogic\PacManLogic\include;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\Projects\AN 3\IS\Proiect IS\PacRepo\Pac-Man\App\PacManLogic_M\SFML\lib;C:\Users\Vasile\Desktop\Folder2\Anul 3\IS\Pac-Man\App\PacManLogic_M\SFML\lib</LibraryPath>
+    <IncludePath>$(ProjectDir)include;$(ProjectDir)..\..\SFML\include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>C:\Users\Miruna\Documents\GitHub\Pac-Man\App\PacManLogic_M\SFML\include;C:\Users\Miruna\Documents\GitHub\Pac-Man\App\PacManLogic_M\PacManLogic\PacManLogic\include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\Users\Miruna\Documents\GitHub\Pac-Man\App\PacManLogic_M\SFML\lib</LibraryPath>
+    <IncludePath>$(ProjectDir)include;$(ProjectDir)..\..\SFML\include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
