@@ -111,6 +111,7 @@ namespace PacMan {
     
     void Game::activatePowerUp() {
         powerUpActive = true;
+        ghostCombo = 0;   // fiecare bulina mare porneste combo-ul de la 200
         powerUpRemaining = POWER_UP_DURATION;
         notifyPowerUpActivated();
     }

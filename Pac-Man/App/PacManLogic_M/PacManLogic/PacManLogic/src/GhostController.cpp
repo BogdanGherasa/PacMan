@@ -50,6 +50,7 @@ void GhostController::initialize(const PacMan::IGame& game)
             ? centerCandidates[i].second
             : ghostHouseCenter;
         ghosts.push_back(GhostFactory::createGhost(kDefaultPersonalities[i], spawnPos));
+        ghosts.back()->scatterCorner = ghosts.back()->getScatterCorner(maxWidth, maxHeight);
     }
 
     reset();
@@ -137,7 +138,7 @@ void GhostController::update(
             break;
 
         case GhostState::Scatter:
-            ghost->targetTile = ghost->getScatterCorner(maxWidth, maxHeight);
+            ghost->targetTile = ghost->scatterCorner;
             break;
 
         case GhostState::Eaten:

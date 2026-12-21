@@ -30,6 +30,7 @@ public:
     PacMan::Position position{ 0, 0 };
     PacMan::Position initialPosition{ 0, 0 };
     PacMan::Position targetTile{ 0, 0 };
+    PacMan::Position scatterCorner{ 0, 0 };  // coltul propriu, setat o data la initializare
     PacMan::Direction currentDirection = PacMan::Direction::Right;
     GhostState state = GhostState::Scatter;
     bool caught = false;
@@ -102,19 +103,20 @@ public:
         PacMan::Position pacManPos,
         PacMan::Direction,
         PacMan::Position) const override {
+        // Clyde il urmareste pe Pac-Man doar de departe;
+        // cand ajunge prea aproape, se retrage in coltul lui.
         float dx = static_cast<float>(position.x - pacManPos.x);
         float dy = static_cast<float>(position.y - pacManPos.y);
-        if (std::sqrt(dx * dx + dy * dy) >= 3.0f) {
+        if (std::sqrt(dx * dx + dy * dy) >= SHY_DISTANCE) {
             return pacManPos;
         }
-        return { 1, maxHeightFallback };
+        return scatterCorner;
     }
 
     PacMan::Position getScatterCorner(int, int maxHeight) const override {
-        maxHeightFallback = maxHeight;
         return { 1, maxHeight };
     }
 
 private:
-    mutable int maxHeightFallback = 7;
+    static constexpr float SHY_DISTANCE = 3.0f;
 };

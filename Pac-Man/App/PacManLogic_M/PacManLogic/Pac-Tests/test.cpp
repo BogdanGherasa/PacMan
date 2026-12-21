@@ -255,3 +255,23 @@ TEST(PositionHelpers, NextPositionCanMoveSeveralCells)
 {
     EXPECT_TRUE((Position{ 9, 5 }) == nextPosition({ 5, 5 }, Direction::Right, 4));
 }
+
+TEST(GhostBehaviour, ClydeChasesPacManFromFarAway)
+{
+    auto clyde = GhostFactory::createGhost(GhostPersonality::Clyde, { 1, 1 });
+    clyde->scatterCorner = { 1, 7 };
+
+    const Position target = clyde->calculateChaseTarget({ 10, 1 }, Direction::Right, { 0, 0 });
+
+    EXPECT_TRUE((Position{ 10, 1 }) == target);
+}
+
+TEST(GhostBehaviour, ClydeRetreatsToHisCornerWhenClose)
+{
+    auto clyde = GhostFactory::createGhost(GhostPersonality::Clyde, { 5, 5 });
+    clyde->scatterCorner = { 1, 7 };
+
+    const Position target = clyde->calculateChaseTarget({ 5, 6 }, Direction::Right, { 0, 0 });
+
+    EXPECT_TRUE((Position{ 1, 7 }) == target);
+}

@@ -25,8 +25,15 @@ public:
 
     void onLivesChanged(int lives) override
     {
-        onLifeLostCallback_();
+        // Callback-ul se cheama doar cand chiar s-a pierdut o viata
+        // (nu si la reset, cand vietile cresc la loc) si doar daca a fost setat.
+        const bool lifeLost = lives < lives_;
         lives_ = lives;
+
+        if (lifeLost && onLifeLostCallback_)
+        {
+            onLifeLostCallback_();
+        }
     }
 
     void onPowerUpActivated(double duration) override
