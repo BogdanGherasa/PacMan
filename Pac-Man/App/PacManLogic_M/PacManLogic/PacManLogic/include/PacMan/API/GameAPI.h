@@ -41,8 +41,6 @@ namespace PacMan {
 
         static std::unique_ptr<IGame> createGame();
 
-		//static std::unique_ptr<IGame> create(); 
-
         virtual void start() = 0;
         virtual void reset() = 0;
         virtual void update(float dt) = 0;

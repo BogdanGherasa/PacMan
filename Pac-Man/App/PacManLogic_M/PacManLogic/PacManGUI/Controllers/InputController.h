@@ -13,7 +13,6 @@ private:
     static constexpr float MOVE_INTERVAL = 0.4f;
 public:
     void reset();
-    //void handleKey(sf::Keyboard::Key key, PacMan::IGame& game, PacManRenderer& renderer) const;
     void handleKey(sf::Keyboard::Key key);
     bool update(PacMan::IGame& game, PacManRenderer& renderer);
 };
