@@ -1,6 +1,7 @@
 
 #pragma once
 #include <SFML/Graphics.hpp>
+#include "PacMan/API/GameAPI.h"
 
 class HudRenderer
 {
@@ -16,5 +17,5 @@ public:
     explicit HudRenderer(const sf::Font&);
 
     void draw(sf::RenderWindow& w, int score,
-        bool won, bool lost, int lives = 3);
+        bool won, bool lost, int lives = PacMan::STARTING_LIVES);
 };

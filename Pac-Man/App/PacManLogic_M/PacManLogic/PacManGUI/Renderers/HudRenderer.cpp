@@ -25,7 +25,7 @@ void HudRenderer::drawLives(sf::RenderWindow& w, int lives)
 
     const float startY = 10.f;
 
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < PacMan::STARTING_LIVES; i++)
     {
         float x = startX + i * spacing;
         float y = startY;

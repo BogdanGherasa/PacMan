@@ -21,6 +21,10 @@ namespace PacMan {
         }
     };
 
+    // Regulile de start, folosite si de logica, si de interfata.
+    inline constexpr int STARTING_LIVES = 3;
+    inline constexpr Position PACMAN_START_POSITION{ 1, 1 };
+
     // Observer-ul este notificat atunci cand starea jocului se modifica.
     class IGameObserver {
     public:

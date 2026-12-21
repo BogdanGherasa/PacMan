@@ -8,8 +8,8 @@ class GameObserver final : public PacMan::IGameObserver
 
     std::function<void()> onLifeLostCallback_;
 
-    PacMan::Position position_{ 1, 1 };
-    int lives_ = 3;
+    PacMan::Position position_{ PacMan::PACMAN_START_POSITION };
+    int lives_ = PacMan::STARTING_LIVES;
     int score_ = 0;
     bool powerUpActive_ = false;
     double powerUpDuration_ = 0.0;

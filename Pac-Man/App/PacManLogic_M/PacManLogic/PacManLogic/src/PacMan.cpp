@@ -5,7 +5,7 @@
 namespace PacMan {
 
     PacMan::PacMan()
-        : position{ 1, 1 }, startingPosition{ 1, 1 }, m_direction(Direction::Right), score(0), lives(3), powerUpActive(false), state(GameState::Ready){
+        : position{ PACMAN_START_POSITION }, m_direction(Direction::Right), score(0), lives(STARTING_LIVES), powerUpActive(false), state(GameState::Ready){
         ghosts.initialize(*this);
     }
 
@@ -22,11 +22,11 @@ namespace PacMan {
         const bool hadPowerUp = powerUpActive;
 
         maze = Maze();
-        position = startingPosition;
+        position = PACMAN_START_POSITION;
         m_direction = Direction::Right;
         score = 0;
         state = GameState::Ready;
-        lives = 3;
+        lives = STARTING_LIVES;
         powerUpActive = false;
         powerUpRemaining = 0.0;
         ghostCombo = 0;
@@ -62,7 +62,7 @@ namespace PacMan {
 
         if (powerUpActive) {
             ghosts.catchGhost(position);
-            int points = 200 * (1 << std::min(ghostCombo, 3));
+            int points = GHOST_BASE_POINTS * (1 << std::min(ghostCombo, MAX_GHOST_COMBO));
             ghostCombo++;
             addScore(points);
         }
@@ -82,7 +82,7 @@ namespace PacMan {
     void PacMan::loseLife() {
         if (lives > 1) {
             lives--;
-            position = startingPosition;
+            position = PACMAN_START_POSITION;
             m_direction = Direction::Right;
 
             notifyPositionChanged();
@@ -139,12 +139,12 @@ namespace PacMan {
         const CellType destination = maze.getCellType(position);
 
         if (destination == CellType::Dot) {
-            score += 10;
+            score += DOT_POINTS;
             maze.collectItem(position);
             notifyScoreChanged();
         }
         else if (destination == CellType::PowerPellet) {
-            score += 50;
+            score += POWER_PELLET_POINTS;
             maze.collectItem(position);
             activatePowerUp();
             notifyScoreChanged();

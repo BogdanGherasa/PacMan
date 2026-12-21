@@ -230,3 +230,12 @@ TEST(PacManObservers, ResetDeactivatesRunningPowerUp)
     EXPECT_EQ(1, observer.powerUpActivated);
     EXPECT_EQ(1, observer.powerUpDeactivated);
 }
+
+TEST(PacManRules, NewGameUsesStartingRules)
+{
+    auto game = IGame::createGame();
+
+    EXPECT_EQ(STARTING_LIVES, game->getLives());
+    EXPECT_TRUE(PACMAN_START_POSITION == game->getPacManPosition());
+    EXPECT_EQ(0, game->getScore());
+}

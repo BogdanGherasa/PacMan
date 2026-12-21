@@ -186,6 +186,7 @@ exit /b 0</Command>
     <ClInclude Include="Observers\GameObserver.h" />
     <ClCompile Include="Renderers\GameRenderer.cpp" />
     <ClInclude Include="Renderers\GameRenderer.h" />
+    <ClInclude Include="Renderers\Layout.h" />
     <ClCompile Include="Renderers\GhostRenderer.cpp" />
     <ClInclude Include="Renderers\GhostRenderer.h" />
     <ClCompile Include="Renderers\HudRenderer.cpp" />

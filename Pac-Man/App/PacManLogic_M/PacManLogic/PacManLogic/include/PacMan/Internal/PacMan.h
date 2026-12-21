@@ -15,7 +15,6 @@ namespace PacMan {
         Maze maze;
 
         Position position;
-        Position startingPosition;
         Direction m_direction;
 
         GhostController ghosts;
@@ -26,6 +25,10 @@ namespace PacMan {
         int lives;
         bool powerUpActive;
         static constexpr double POWER_UP_DURATION = 8.0;
+        static constexpr int DOT_POINTS = 10;
+        static constexpr int POWER_PELLET_POINTS = 50;
+        static constexpr int GHOST_BASE_POINTS = 200;  // 200, 400, 800, 1600
+        static constexpr int MAX_GHOST_COMBO = 3;      // de cate ori se poate dubla
         double powerUpRemaining = 0.0;   // secunde ramase, scazute in update(dt)
 
         GameState state;
