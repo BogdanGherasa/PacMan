@@ -8,8 +8,8 @@ class GameObserver final : public PacMan::IGameObserver
 
     std::function<void()> onLifeLostCallback_;
 
-    PacMan::Position position_{ 1, 1 };
-    int lives_ = 3;
+    PacMan::Position position_{ PacMan::PACMAN_START_POSITION };
+    int lives_ = PacMan::STARTING_LIVES;
     int score_ = 0;
     bool powerUpActive_ = false;
     double powerUpDuration_ = 0.0;
@@ -25,8 +25,15 @@ public:
 
     void onLivesChanged(int lives) override
     {
-        onLifeLostCallback_();
+        // Callback-ul se cheama doar cand chiar s-a pierdut o viata
+        // (nu si la reset, cand vietile cresc la loc) si doar daca a fost setat.
+        const bool lifeLost = lives < lives_;
         lives_ = lives;
+
+        if (lifeLost && onLifeLostCallback_)
+        {
+            onLifeLostCallback_();
+        }
     }
 
     void onPowerUpActivated(double duration) override

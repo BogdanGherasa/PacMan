@@ -154,3 +154,33 @@ TEST(GameScreen, RRestartsGameWithoutReturningToMenu)
 
     game->removeObserver(&observer);
 }
+TEST(GameObserver, LosingLifeWithoutCallbackDoesNotCrash)
+{
+    auto game = PacMan::IGame::createGame();
+    GameObserver observer;   // fara callback setat
+    game->addObserver(&observer);
+
+    game->start();
+    EXPECT_NO_THROW(game->loseLife());
+    EXPECT_EQ(2, observer.getLives());
+
+    game->removeObserver(&observer);
+}
+
+TEST(GameObserver, LifeLostCallbackRunsOnlyWhenALifeIsLost)
+{
+    auto game = PacMan::IGame::createGame();
+    GameObserver observer;
+    int calls = 0;
+    observer.setOnLifeLostCallback([&calls]() { ++calls; });
+    game->addObserver(&observer);
+
+    game->start();
+    game->loseLife();
+    EXPECT_EQ(1, calls);
+
+    game->reset();          // vietile revin la 3: nu e o viata pierduta
+    EXPECT_EQ(1, calls);
+
+    game->removeObserver(&observer);
+}

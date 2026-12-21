@@ -30,6 +30,7 @@ public:
     PacMan::Position position{ 0, 0 };
     PacMan::Position initialPosition{ 0, 0 };
     PacMan::Position targetTile{ 0, 0 };
+    PacMan::Position scatterCorner{ 0, 0 };  // coltul propriu, setat o data la initializare
     PacMan::Direction currentDirection = PacMan::Direction::Right;
     GhostState state = GhostState::Scatter;
     bool caught = false;
@@ -38,25 +39,15 @@ public:
     float frightenedTimer = 0.0f;
 
 protected:
+    // Celula aflata la "tiles" pasi in fata lui Pac-Man.
+    // Ca in jocul original de arcade: cand Pac-Man se uita in sus, tinta se muta
+    // si la stanga cu acelasi numar de celule (bug celebru, pastrat intentionat).
     static PacMan::Position getOffsetTile(PacMan::Position pos, PacMan::Direction dir, int tiles) {
-        switch (dir) {
-        case PacMan::Direction::Up:
-            pos.y -= tiles;
-            pos.x -= tiles;
-            break;
-        case PacMan::Direction::Down:
-            pos.y += tiles;
-            break;
-        case PacMan::Direction::Left:
-            pos.x -= tiles;
-            break;
-        case PacMan::Direction::Right:
-            pos.x += tiles;
-            break;
-        default:
-            break;
+        PacMan::Position target = PacMan::nextPosition(pos, dir, tiles);
+        if (dir == PacMan::Direction::Up) {
+            target.x -= tiles;
         }
-        return pos;
+        return target;
     }
 };
 
@@ -112,19 +103,20 @@ public:
         PacMan::Position pacManPos,
         PacMan::Direction,
         PacMan::Position) const override {
+        // Clyde il urmareste pe Pac-Man doar de departe;
+        // cand ajunge prea aproape, se retrage in coltul lui.
         float dx = static_cast<float>(position.x - pacManPos.x);
         float dy = static_cast<float>(position.y - pacManPos.y);
-        if (std::sqrt(dx * dx + dy * dy) >= 3.0f) {
+        if (std::sqrt(dx * dx + dy * dy) >= SHY_DISTANCE) {
             return pacManPos;
         }
-        return { 1, maxHeightFallback };
+        return scatterCorner;
     }
 
     PacMan::Position getScatterCorner(int, int maxHeight) const override {
-        maxHeightFallback = maxHeight;
         return { 1, maxHeight };
     }
 
 private:
-    mutable int maxHeightFallback = 7;
+    static constexpr float SHY_DISTANCE = 3.0f;
 };

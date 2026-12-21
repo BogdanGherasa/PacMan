@@ -71,12 +71,10 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\Projects\AN 3\IS\Proiect IS\PacRepo\Pac-Man\App\PacManLogic_M\SFML\include;D:\Projects\AN 3\IS\Proiect IS\PacRepo\Pac-Man\App\PacManLogic_M\PacManLogic\PacManLogic\include;C:\Users\Vasile\Desktop\Folder2\Anul 3\IS\Pac-Man\App\PacManLogic_M\SFML\include;C:\Users\Vasile\Desktop\Folder2\Anul 3\IS\Pac-Man\App\PacManLogic_M\PacManLogic\PacManLogic\include;$(IncludePath)</IncludePath>
-    <LibraryPath>D:\Projects\AN 3\IS\Proiect IS\PacRepo\Pac-Man\App\PacManLogic_M\SFML\lib;C:\Users\Vasile\Desktop\Folder2\Anul 3\IS\Pac-Man\App\PacManLogic_M\SFML\lib</LibraryPath>
+    <IncludePath>$(ProjectDir)include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>C:\Users\Miruna\Documents\GitHub\Pac-Man\App\PacManLogic_M\SFML\include;C:\Users\Miruna\Documents\GitHub\Pac-Man\App\PacManLogic_M\PacManLogic\PacManLogic\include;$(IncludePath)</IncludePath>
-    <LibraryPath>C:\Users\Miruna\Documents\GitHub\Pac-Man\App\PacManLogic_M\SFML\lib</LibraryPath>
+    <IncludePath>$(ProjectDir)include;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -142,12 +140,12 @@
     <ClInclude Include="include\PacMan\Internal\GhostFactory.h" />
     <ClInclude Include="include\PacMan\Internal\IGhost.h" />
     <ClInclude Include="include\PacMan\Internal\Maze.h" />
-    <ClInclude Include="include\PacMan\Internal\PacMan.h" />
+    <ClInclude Include="include\PacMan\Internal\Game.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\PacManGUI\Controllers\GhostController.cpp" />
+    <ClCompile Include="src\GhostController.cpp" />
     <ClCompile Include="src\Maze.cpp" />
-    <ClCompile Include="src\PacMan.cpp" />
+    <ClCompile Include="src\Game.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

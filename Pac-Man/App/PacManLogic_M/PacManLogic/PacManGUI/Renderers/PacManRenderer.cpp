@@ -1,4 +1,5 @@
 #include "PacManRenderer.h"
+#include "Layout.h"
 #include <cmath>
 
 void PacManRenderer::setDirection(PacMan::Direction direction)
@@ -8,11 +9,10 @@ void PacManRenderer::setDirection(PacMan::Direction direction)
 
 void PacManRenderer::draw(sf::RenderWindow& window, PacMan::Position position, int mazeWidth) const
 {
-    constexpr float cellSize = 50.f;
-    constexpr float radius = 20.f;
-    const float offsetX = (static_cast<float>(window.getSize().x) - mazeWidth * cellSize) / 2.f;
-    const float x = offsetX + position.x * cellSize + 5.f;
-    const float y = 100.f + position.y * cellSize + 5.f;
+    constexpr float radius = Layout::CELL_SIZE / 2.f - Layout::SPRITE_PADDING;
+    const sf::Vector2f topLeft = Layout::cellTopLeft(window, position, mazeWidth);
+    const float x = topLeft.x + Layout::SPRITE_PADDING;
+    const float y = topLeft.y + Layout::SPRITE_PADDING;
     sf::CircleShape body(radius, 60);
     body.setFillColor(sf::Color::Yellow);
     body.setPosition({x, y});

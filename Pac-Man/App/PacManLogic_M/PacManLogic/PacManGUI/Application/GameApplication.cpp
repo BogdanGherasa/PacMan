@@ -1,14 +1,17 @@
 #include "GameApplication.h"
 #include "../Screens/MenuScreen.h"
 #include "../Screens/GameScreen.h"
+#include "../Renderers/Layout.h"
 
 int GameApplication::run() {
     auto game = PacMan::IGame::createGame();
     GameObserver observer;
     game->addObserver(&observer);
 
-    unsigned width = static_cast<unsigned>(game->getMazeWidth() * 50 + 80);
-    unsigned height = static_cast<unsigned>(game->getMazeHeight() * 50 + 140);
+    const unsigned width = static_cast<unsigned>(
+        game->getMazeWidth() * Layout::CELL_SIZE + 2.f * Layout::WINDOW_MARGIN);
+    const unsigned height = static_cast<unsigned>(
+        Layout::MAZE_TOP + game->getMazeHeight() * Layout::CELL_SIZE + Layout::WINDOW_MARGIN);
 
     sf::RenderWindow window(sf::VideoMode({ width, height }), "Pac-Man");
     window.setFramerateLimit(60);

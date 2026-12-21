@@ -27,7 +27,7 @@
     <ClInclude Include="include\PacMan\Internal\Maze.h">
       <Filter>include\PacMan\Internal</Filter>
     </ClInclude>
-    <ClInclude Include="include\PacMan\Internal\PacMan.h">
+    <ClInclude Include="include\PacMan\Internal\Game.h">
       <Filter>include\PacMan\Internal</Filter>
     </ClInclude>
     <ClInclude Include="include\PacMan\Internal\GhostController.h">
@@ -44,10 +44,10 @@
     <ClCompile Include="src\Maze.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\PacMan.cpp">
+    <ClCompile Include="src\Game.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="..\PacManGUI\Controllers\GhostController.cpp">
+    <ClCompile Include="src\GhostController.cpp">
       <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <memory>
+#include <vector>
 
 #include "PacMan/API/GameEnums.h"
 
@@ -19,6 +20,22 @@ namespace PacMan {
             return !(*this == other);
         }
     };
+
+    // Celula aflata la "steps" pasi de "from", in directia data.
+    inline Position nextPosition(Position from, Direction direction, int steps = 1) {
+        switch (direction) {
+        case Direction::Up:    from.y -= steps; break;
+        case Direction::Down:  from.y += steps; break;
+        case Direction::Left:  from.x -= steps; break;
+        case Direction::Right: from.x += steps; break;
+        case Direction::None:  break;
+        }
+        return from;
+    }
+
+    // Regulile de start, folosite si de logica, si de interfata.
+    inline constexpr int STARTING_LIVES = 3;
+    inline constexpr Position PACMAN_START_POSITION{ 1, 1 };
 
     // Observer-ul este notificat atunci cand starea jocului se modifica.
     class IGameObserver {
@@ -40,8 +57,6 @@ namespace PacMan {
         virtual ~IGame() = default;
 
         static std::unique_ptr<IGame> createGame();
-
-		//static std::unique_ptr<IGame> create(); 
 
         virtual void start() = 0;
         virtual void reset() = 0;

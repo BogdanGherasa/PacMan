@@ -34,6 +34,9 @@
     <ClInclude Include="Renderers\GameRenderer.h">
       <Filter>Header Files\Renderers</Filter>
     </ClInclude>
+    <ClInclude Include="Renderers\Layout.h">
+      <Filter>Header Files\Renderers</Filter>
+    </ClInclude>
     <ClCompile Include="Renderers\GhostRenderer.cpp">
       <Filter>Source Files\Renderers</Filter>
     </ClCompile>
