@@ -1,0 +1,108 @@
+# =====================================================================
+#  .gitignore pentru proiectul Pac-Man (Visual Studio C++ + SFML + GTest)
+#  Regula: pe Git urca doar sursele si fisierele de proiect.
+#  Tot ce genereaza Visual Studio, build-ul sau testele ramane local.
+# =====================================================================
+
+# ---------- Visual Studio: setari locale si cache ----------
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.opendb
+*.sdf
+*.opensdf
+*.aps
+*.ncb
+ipch/
+*.ipch
+
+# ---------- Rezultate de build ----------
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww]in32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Oo]bj/
+[Oo]ut/
+bld/
+*.obj
+*.o
+*.ilk
+*.pdb
+*.idb
+*.iobj
+*.ipdb
+*.pch
+*.pgc
+*.pgd
+*.exp
+*.tlog
+*.lastbuildstate
+*.recipe
+*.log
+*.binlog
+*.tmp
+*.cache
+*.dt.d.json
+*.module.json
+*.module.json.command
+*.Up2Date
+unsuccessfulbuild
+
+# Fisiere temporare lasate de compilatorul de resurse (ex. RCa15324)
+RC[a-z][0-9][0-9]*
+
+# ---------- NuGet (pachetele se descarca automat din packages.config) ----------
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+*.snupkg
+
+# ---------- Teste ----------
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+XMLGoogleTestResults.xml
+*.gta.testdurations
+
+# ---------- SFML: urca doar ce trebuie pentru build si rulare ----------
+# Pastram: include/, bin/*.dll si bibliotecile dinamice sfml-*.lib / sfml-*-d.lib
+Pac-Man/App/PacManLogic_M/SFML/doc/
+Pac-Man/App/PacManLogic_M/SFML/examples/
+Pac-Man/App/PacManLogic_M/SFML/lib/*
+!Pac-Man/App/PacManLogic_M/SFML/lib/sfml-*.lib
+Pac-Man/App/PacManLogic_M/SFML/lib/sfml-*-s.lib
+Pac-Man/App/PacManLogic_M/SFML/lib/sfml-*-s-d.lib
+
+# ---------- Doxygen (documentatia se genereaza din Doxyfile) ----------
+**/docs/html/
+**/docs/latex/
+
+# ---------- Visual Paradigm: backup-uri si blocari ----------
+*.vpp.bak*
+*.vpp.lck
+*.vpp~*
+.vpprefdata/
+
+# ---------- Alte editoare ----------
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- Sistem de operare ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+$RECYCLE.BIN/
+.DS_Store

@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Pac-Tests-GUI/Pac-Tests-GUI.vcxproj" Id="6d1a2d81-0f85-42f5-9625-2cdeb2c59b15" />
+  <Project Path="Pac-Tests/Pac-Tests.vcxproj" Id="677144eb-f9c4-403a-ab37-735222d9c47a" />
+  <Project Path="PacManGUI/PacManGUI.vcxproj" Id="9e864221-c502-472f-8c0f-c6ffcf9eca83" />
+  <Project Path="PacManLogic/PacManLogic.vcxproj" Id="40dd1912-e320-4c0a-9574-e66ac276979b" />
+</Solution>

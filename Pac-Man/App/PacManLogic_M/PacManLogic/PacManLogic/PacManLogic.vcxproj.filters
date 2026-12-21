@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="include">
+      <UniqueIdentifier>{a9b1f715-8d3d-4b9b-a015-7b4a7f34adc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\PacMan">
+      <UniqueIdentifier>{a85b8d53-c15f-42c9-bf4c-ffd3ad351da9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\PacMan\API">
+      <UniqueIdentifier>{f0d7c7c2-25b5-4225-8f6f-be44c2fc8529}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\PacMan\Internal">
+      <UniqueIdentifier>{4fb63b98-d8f4-4bcd-8412-c0637c5345c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{fcd30061-04e8-43ed-be12-d7ea06a40a1d}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\PacMan\API\GameEnums.h">
+      <Filter>include\PacMan\API</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PacMan\API\GameAPI.h">
+      <Filter>include\PacMan\API</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PacMan\Internal\Maze.h">
+      <Filter>include\PacMan\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PacMan\Internal\PacMan.h">
+      <Filter>include\PacMan\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PacMan\Internal\GhostController.h">
+      <Filter>include\PacMan\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PacMan\Internal\IGhost.h">
+      <Filter>include\PacMan\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="include\PacMan\Internal\GhostFactory.h">
+      <Filter>include\PacMan\Internal</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Maze.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\PacMan.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="..\PacManGUI\Controllers\GhostController.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

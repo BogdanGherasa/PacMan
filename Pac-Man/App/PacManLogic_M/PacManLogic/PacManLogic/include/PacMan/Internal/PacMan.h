@@ -1,0 +1,72 @@
+#pragma once
+
+#include <SFML/System.hpp>
+#include <vector>
+
+#include "PacMan/API/GameAPI.h"
+#include "PacMan/Internal/Maze.h"
+#include "PacMan/Internal/GhostController.h"
+
+namespace PacMan {
+
+    // Implementarea interna a API-ului IGame.
+    class PacMan final : public IGame {
+    private:
+        Maze maze;
+
+        Position position;
+        Position startingPosition;
+        Direction m_direction;
+
+        GhostController ghosts;
+        int ghostCombo = 0;
+        void checkGhostCollision();
+
+        int score;
+        int lives;
+        bool powerUpActive;
+        static constexpr double POWER_UP_DURATION = 8.0f;
+
+        sf::Clock powerUpTimer;
+        GameState state;
+        std::vector<IGameObserver*> observers;
+
+        void notifyPowerUpActivated();
+        void notifyPowerUpDeactivated();
+        void notifyLivesChanged();
+        void notifyPositionChanged();
+        void notifyScoreChanged();
+        void notifyGameStateChanged();
+
+    public:
+        PacMan();
+
+        void start() override;
+        void reset() override;
+        void update(float dt) override;
+        bool movePacMan(Direction direction) override;
+
+        void loseLife() override;
+        int getLives() const override;
+
+        bool isPowerUpActive() const override;
+        double getPowerUpRemainingTime() const override;
+        void activatePowerUp() override;
+
+        const std::vector<Position>& getGhostPositions() const override;
+
+        Position getPacManPosition() const override;
+        int getScore() const override;
+        void addScore(int points) override;
+        Direction getDirection() const override;
+        GameState getGameState() const override;
+
+        int getMazeWidth() const override;
+        int getMazeHeight() const override;
+        CellType getCellType(Position position) const override;
+
+        void addObserver(IGameObserver* observer) override;
+        void removeObserver(IGameObserver* observer) override;
+    };
+
+}

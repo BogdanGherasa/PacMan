@@ -1,0 +1,136 @@
+#include "pch.h"
+#include "PacMan/API/GameAPI.h"
+#include "PacMan/Internal/GhostFactory.h"
+
+using namespace PacMan;
+
+TEST(PacManStart, StartsInRunningState)
+{
+    auto game = IGame::createGame();
+
+    EXPECT_EQ(GameState::Ready, game->getGameState());
+
+    game->start();
+
+    EXPECT_EQ(GameState::Running, game->getGameState());
+}
+
+TEST(PacManMovement, MovingOntoDotCollectsIt)
+{
+    auto game = IGame::createGame();
+    game->start();
+
+    const bool moved = game->movePacMan(Direction::Right);
+
+    EXPECT_TRUE(moved);
+    EXPECT_EQ(2, game->getPacManPosition().x);
+    EXPECT_EQ(1, game->getPacManPosition().y);
+    EXPECT_EQ(10, game->getScore());
+    EXPECT_EQ(CellType::Empty, game->getCellType({ 2, 1 }));
+}
+
+TEST(PacManMovement, CannotMoveThroughWall)
+{
+    auto game = IGame::createGame();
+    game->start();
+
+    const bool moved = game->movePacMan(Direction::Left);
+
+    EXPECT_FALSE(moved);
+    EXPECT_EQ(1, game->getPacManPosition().x);
+    EXPECT_EQ(1, game->getPacManPosition().y);
+}
+
+TEST(PacManMovement, CannotMoveBeforeStarting)
+{
+    auto game = IGame::createGame();
+
+    EXPECT_FALSE(game->movePacMan(Direction::Right));
+    EXPECT_EQ(1, game->getPacManPosition().x);
+    EXPECT_EQ(1, game->getPacManPosition().y);
+}
+
+TEST(PacManMovement, NoneDirectionDoesNotMove)
+{
+    auto game = IGame::createGame();
+    game->start();
+
+    EXPECT_FALSE(game->movePacMan(Direction::None));
+    EXPECT_EQ(1, game->getPacManPosition().x);
+    EXPECT_EQ(1, game->getPacManPosition().y);
+    EXPECT_EQ(0, game->getScore());
+}
+
+TEST(PacManLives, LosingLifeDecrementsLivesAndReturnsToStart)
+{
+    auto game = IGame::createGame();
+    game->start();
+    game->movePacMan(Direction::Right); // Move off the starting tile.
+
+    game->loseLife();
+
+    EXPECT_EQ(2, game->getLives());
+    EXPECT_EQ(1, game->getPacManPosition().x);
+    EXPECT_EQ(1, game->getPacManPosition().y);
+    EXPECT_EQ(10, game->getScore());
+}
+
+TEST(PacManLives, LosingLastLifeEndsGame)
+{
+    auto game = IGame::createGame();
+
+    game->loseLife();
+    game->loseLife();
+    game->loseLife();
+
+    EXPECT_EQ(0, game->getLives());
+    EXPECT_EQ(GameState::Lost, game->getGameState());
+}
+
+TEST(PacManReset, RestoresInitialGameState)
+{
+    auto game = IGame::createGame();
+    game->start();
+    game->movePacMan(Direction::Right);
+    game->addScore(15);
+
+    game->reset();
+
+    EXPECT_EQ(GameState::Ready, game->getGameState());
+    EXPECT_EQ(3, game->getLives());
+    EXPECT_EQ(0, game->getScore());
+    EXPECT_EQ(1, game->getPacManPosition().x);
+    EXPECT_EQ(1, game->getPacManPosition().y);
+    EXPECT_EQ(Direction::Right, game->getDirection());
+    EXPECT_EQ(CellType::Dot, game->getCellType({ 2, 1 }));
+}
+
+TEST(GhostFactory, CreatesTheRequestedGhostTypes)
+{
+    auto blinky = GhostFactory::createGhost(GhostPersonality::Blinky, { 1, 1 });
+    auto pinky = GhostFactory::createGhost(GhostPersonality::Pinky, { 2, 2 });
+    auto inky = GhostFactory::createGhost(GhostPersonality::Inky, { 3, 3 });
+    auto clyde = GhostFactory::createGhost(GhostPersonality::Clyde, { 4, 4 });
+
+    ASSERT_NE(nullptr, blinky);
+    ASSERT_NE(nullptr, pinky);
+    ASSERT_NE(nullptr, inky);
+    ASSERT_NE(nullptr, clyde);
+
+    EXPECT_NE(nullptr, dynamic_cast<Blinky*>(blinky.get()));
+    EXPECT_NE(nullptr, dynamic_cast<Pinky*>(pinky.get()));
+    EXPECT_NE(nullptr, dynamic_cast<Inky*>(inky.get()));
+    EXPECT_NE(nullptr, dynamic_cast<Clyde*>(clyde.get()));
+}
+
+TEST(GhostFactory, InitializesGhostPositions)
+{
+    const PacMan::Position start{ 5, 6 };
+    auto ghost = GhostFactory::createGhost(GhostPersonality::Blinky, start);
+
+    ASSERT_NE(nullptr, ghost);
+    EXPECT_EQ(start.x, ghost->position.x);
+    EXPECT_EQ(start.y, ghost->position.y);
+    EXPECT_EQ(start.x, ghost->initialPosition.x);
+    EXPECT_EQ(start.y, ghost->initialPosition.y);
+}

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include="Source Files" />
+    <Filter Include="Header Files" />
+    <Filter Include="Application" />
+    <Filter Include="Controllers" />
+    <Filter Include="Renderers" />
+    <Filter Include="Observers" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Application\GameApplication.cpp">
+      <Filter>Source Files\Application</Filter>
+    </ClCompile>
+    <ClInclude Include="Application\GameApplication.h">
+      <Filter>Header Files\Application</Filter>
+    </ClInclude>
+    <ClCompile Include="Controllers\InputController.cpp">
+      <Filter>Source Files\Controllers</Filter>
+    </ClCompile>
+    <ClInclude Include="Controllers\InputController.h">
+      <Filter>Header Files\Controllers</Filter>
+    </ClInclude>
+    <ClInclude Include="Observers\GameObserver.h">
+      <Filter>Header Files\Observers</Filter>
+    </ClInclude>
+    <ClCompile Include="Renderers\GameRenderer.cpp">
+      <Filter>Source Files\Renderers</Filter>
+    </ClCompile>
+    <ClInclude Include="Renderers\GameRenderer.h">
+      <Filter>Header Files\Renderers</Filter>
+    </ClInclude>
+    <ClCompile Include="Renderers\GhostRenderer.cpp">
+      <Filter>Source Files\Renderers</Filter>
+    </ClCompile>
+    <ClInclude Include="Renderers\GhostRenderer.h">
+      <Filter>Header Files\Renderers</Filter>
+    </ClInclude>
+    <ClCompile Include="Renderers\HudRenderer.cpp">
+      <Filter>Source Files\Renderers</Filter>
+    </ClCompile>
+    <ClInclude Include="Renderers\HudRenderer.h">
+      <Filter>Header Files\Renderers</Filter>
+    </ClInclude>
+    <ClCompile Include="Renderers\PacManRenderer.cpp">
+      <Filter>Source Files\Renderers</Filter>
+    </ClCompile>
+    <ClInclude Include="Renderers\PacManRenderer.h">
+      <Filter>Header Files\Renderers</Filter>
+    </ClInclude>
+    <ClCompile Include="Screens\GameScreen.cpp">
+      <Filter>Source Files\Screens</Filter>
+    </ClCompile>
+    <ClInclude Include="Screens\GameScreen.h">
+      <Filter>Header Files\Screens</Filter>
+    </ClInclude>
+    <ClCompile Include="Screens\MenuScreen.cpp">
+      <Filter>Source Files\Screens</Filter>
+    </ClCompile>
+    <ClInclude Include="Screens\MenuScreen.h">
+      <Filter>Header Files\Screens</Filter>
+    </ClInclude>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files\Application" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\Application" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files\Controllers" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\Controllers" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\Observers" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files\Renderers" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\Renderers" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files\Screens" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files\Screens" />
+  </ItemGroup>
+</Project>
